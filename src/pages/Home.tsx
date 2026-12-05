@@ -5,6 +5,7 @@ import { TrackRoute } from "@/components/TrackRoute";
 import { Reviews } from "@/components/Reviews";
 import { TeamsSection } from "@/components/TeamsSection";
 import { courses } from "@/lib/catalog";
+import { NewsletterBand } from "@/components/NewsletterBand";
 
 const rated = courses.filter((c) => c.rating > 0 && c.reviews > 0);
 const avgRating = rated.length
@@ -19,6 +20,7 @@ export default function Home() {
       <TrackRoute />
       <Reviews />
       <TeamsSection />
+      <NewsletterBand title="Start free: study decks and guides." />
 
       <section className="curtain on-paper relative py-24 md:py-36">
         <div className="container grid gap-12 lg:grid-cols-12">

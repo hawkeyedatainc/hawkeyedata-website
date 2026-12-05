@@ -30,6 +30,9 @@ export function SiteFooter() {
             <Link className="link-sweep hover:text-paper" to="/courses">
               Courses
             </Link>
+            <Link className="link-sweep hover:text-paper" to="/guides">
+              Free guides
+            </Link>
             <Link className="link-sweep hover:text-paper" to="/training">
               Training & consulting
             </Link>
@@ -50,7 +53,12 @@ export function SiteFooter() {
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
-        <p className="pb-10 text-xs text-lilac/60">© {new Date().getFullYear()} HawkEye Data Solutions.</p>
+        <p className="pb-10 text-xs text-lilac/60">
+          © {new Date().getFullYear()} HawkEye Data Solutions.{" "}
+          <Link to="/privacy" className="ml-3 hover:text-paper">
+            Privacy
+          </Link>
+        </p>
       </div>
     </footer>
   );

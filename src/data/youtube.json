@@ -1,0 +1,10 @@
+[
+  { "slug": "ccao-f", "to": "/guides/ccao-f/" },
+  { "slug": "aib-c01", "to": "/guides/aib-c01/" },
+  { "slug": "power-bi", "to": "/guides/power-bi/" },
+  { "slug": "databricks", "to": "/guides/databricks/" },
+  { "slug": "ccao-f-deck", "to": "/free/ccao-f-study-deck/" },
+  { "slug": "aib-c01-deck", "to": "/free/aib-c01-study-deck/" },
+  { "slug": "guides", "to": "/guides/" },
+  { "slug": "courses", "to": "/courses/" }
+]

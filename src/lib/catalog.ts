@@ -15,6 +15,11 @@ export type Course = {
   practiceTests?: boolean;
   /** Exam code when the title doesn't name it, e.g. CCAO-F. */
   exam?: string;
+  /**
+   * Udemy instructor referral code (Udemy: course > Promotions > Refer students). Sales through it pay the
+   * instructor a much larger share than organic Udemy sales.
+   */
+  referralCode?: string;
 };
 
 export type Review = { course: number; name: string; text: string };
@@ -157,6 +162,14 @@ export const PROFILE = {
   /** Courses published on Udemy. The catalogue below lists the ones added to this site so far. */
   courses: 28,
 };
+
+/** The link a course card opens: the Udemy page, with the instructor referral code when there is one. */
+export function courseHref(course: Course): string {
+  if (!course.referralCode) return course.url;
+  const url = new URL(course.url);
+  url.searchParams.set("referralCode", course.referralCode);
+  return url.toString();
+}
 
 export const EMAIL = "learn@hawkeyedata.ca";
 
