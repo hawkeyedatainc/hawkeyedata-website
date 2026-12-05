@@ -186,3 +186,6 @@ export function hubCourses(hub: Hub): Course[] {
 
 export const deckBySlug = (slug?: string) => DECKS.find((d) => d.slug === slug);
 export const hubBySlug = (slug?: string) => HUBS.find((h) => h.slug === slug);
+
+/** The free guide hub that covers a course, if any. */
+export const hubForCourse = (course: Course) => HUBS.find((h) => hubCourses(h).some((c) => c.id === course.id));

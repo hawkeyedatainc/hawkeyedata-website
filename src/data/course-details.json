@@ -1,0 +1,129 @@
+{
+  "_source": "Read from each course's public Udemy page on 2026-12-05. Edit here when a course changes.",
+  "3140524": {
+    "learn": ["Pass the Microsoft AZ-900 Azure Fundamentals test / exam on the first attempt", "Earn the Microsoft Certified Azure Fundamentals badge", "Understand the various Azure services in depth", "Attempt timed practice tests which mimic the real exam to get a feel of the question types and time pressure", "Solidify your cloud concepts!", "Identify your weak points!"],
+    "includes": ["6 practice tests", "165-page notes PDF"],
+    "who": ["Anyone wanting to take the Microsoft Azure AZ-900 Foundations exam and pass it in the first attempt", "Students who need study notes as well as extra practice tests experience"]
+  },
+  "3165710": {
+    "learn": ["5 full-length theory tests + 1 bonus test", "Detailed explanations for each question with images and reference links", "Answer knowledge-based theoretical questions", "Understand why an answer is the best option", "Ace the Tableau Desktop Foundations certification exam in the first attempt", "Solidify your theory concepts"],
+    "includes": ["6 practice tests"],
+    "who": ["Anyone looking to pass the Tableau Desktop Foundations exam in the first attempt", "Beginner data analytics students and professionals looking to earn their first Tableau certification"]
+  },
+  "3378740": {
+    "learn": ["Tips and tricks to save time on the exam, and answer questions quickly", "Practice exams with real exam-like questions that show your weak points", "Quizzes to test your knowledge after every section", "Fundamentals: dimensions vs measures, discrete vs continuous", "Joins, unions and blends; live connections vs extracts", "Charts, groups, filters, parameters, dashboards, actions and stories"],
+    "includes": ["7 hours of video", "1 practice test", "8 articles", "9 downloadable resources", "Certificate of completion"],
+    "content": "9 sections • 82 lectures • 7h 9m",
+    "who": ["Anyone (students, professionals, executives) looking to learn Tableau and pass the Desktop Foundations exam", "People looking to give their career a push, or just learn a new skill"]
+  },
+  "3729802": {
+    "learn": ["Pass the Tableau Certified Data Analyst exam on your first attempt with in-depth video lessons", "Tips and tricks to save time on the exam, and answer questions quickly", "Prepare data for analysis: pivot, automatic and custom split, and the Data Interpreter", "Navigate maps: pan and zoom, filtering, map layers, lasso and radial selection", "String, date, LOD and conditional calculations", "Reference lines and bands, trend lines, forecasting and clustering"],
+    "includes": ["10.5 hours of video", "10 articles", "17 downloadable resources", "Certificate of completion"],
+    "content": "10 sections • 105 lectures • 10h 44m",
+    "who": ["Anyone (students, professionals, executives) looking to learn Tableau and pass the Data Analyst exam", "People looking to give their career a push, or just learn a new skill"]
+  },
+  "3391838": {
+    "learn": ["Earn the Oracle Certified Associate badge", "Understand the various OCI services in depth", "Attempt timed mock exams that mimic the real exam", "Identify your weak points"],
+    "includes": ["3 practice tests"],
+    "who": ["Candidates wanting to clear the OCI Foundations exam in the very first attempt", "Candidates wanting to find their OCI weak points and solidify the strong points"]
+  },
+  "6603795": {
+    "learn": ["Ace the PL-300 exam with theory, practical lectures and datasets included", "Master the complete Power BI workflow, from connecting to raw data to publishing polished, interactive reports", "Build robust data models with relationships, hierarchies and calculated tables", "Write powerful DAX formulas for aggregations, calculations and time intelligence", "Use Q&A visuals, bookmarks, drillthrough and tooltips", "Manage and secure Power BI assets with row-level security, workspaces and deployment pipelines"],
+    "includes": ["27 hours of video", "2 practice tests", "8 articles", "5 downloadable resources", "Certificate of completion"],
+    "content": "14 sections • 178 lectures • 26h 56m",
+    "who": ["Aspiring Power BI data analysts preparing for the Microsoft PL-300 exam", "Data professionals and business analysts who want to turn raw data into meaningful insights"]
+  },
+  "5559192": {
+    "learn": ["Get well prepared for the DP-900 exam by getting familiar with its format", "Check your grasp of Azure data services and storage solutions", "Practise time management so you finish the exam within the time", "Build confidence and reduce exam-day anxiety"],
+    "includes": ["6 practice tests"],
+    "who": ["Aspiring Azure data professionals checking their readiness for DP-900", "Data analysts and database administrators who want to validate their Azure data knowledge"]
+  },
+  "5573206": {
+    "learn": ["A solid foundation in Power BI Desktop: data connections, transformation and basic visuals", "Power Query for data cleansing, shaping and transformation", "Data modelling: relationships and hierarchies that make analysis easy", "Dynamic, interactive visuals, dashboards and reports"],
+    "includes": ["6.5 hours of video", "2 articles", "1 downloadable resource", "Certificate of completion"],
+    "content": "6 sections • 62 lectures • 6h 20m",
+    "who": ["Business analysts who want to build compelling reports", "Anyone eager to turn raw data into actionable insights"]
+  },
+  "5593516": {
+    "learn": ["Use Microsoft Copilot to analyse and visualise data across Excel, Power BI and Microsoft Fabric", "Clean, profile and summarise data with natural-language prompts, no coding required", "Build pivot tables, charts and dashboards in Excel with AI assistance", "Create interactive Power BI reports with Copilot and Q&A", "Query data in Fabric Lakehouses and Warehouses", "Prompt Copilot for accurate insights and visuals"],
+    "includes": ["5 hours of video", "2 articles", "1 downloadable resource", "Certificate of completion"],
+    "content": "7 sections • 39 lectures • 4h 54m",
+    "who": ["Data analysts and BI professionals who want to speed up their work with Copilot", "Excel power users who want to build analysis and charts with natural-language prompts"]
+  },
+  "6349243": {
+    "learn": ["The architecture, key components and purpose of IBM DataStage", "How DataStage works within IBM Cloud Pak for Data", "Set up DataStage environments and configure settings", "Design end-to-end data pipelines for real integration scenarios", "Copy, filter and other transformation stages", "Debug and troubleshoot data flows"],
+    "includes": ["1 hour of video", "1 article", "Certificate of completion"],
+    "content": "4 sections • 11 lectures • 1h 10m",
+    "who": ["Anyone starting out in data integration and ETL", "ETL developers adding IBM DataStage to their skills"]
+  },
+  "3895982": {
+    "learn": ["Database fundamentals", "Write simple as well as complex SQL queries", "SELECT, WHERE and ORDER BY", "LIKE and other filtering keywords", "AS, LIMIT, GROUP BY, JOINs, UNION and UNION ALL"],
+    "includes": ["4 hours of video", "5 coding exercises", "15 articles", "Certificate of completion"],
+    "content": "15 sections • 63 lectures • 3h 56m",
+    "who": ["Students looking to learn SQL from the start", "Professionals brushing up their SQL fundamentals"]
+  },
+  "6927071": {
+    "learn": ["Write professional emails in seconds from bullet points or plain language", "Switch tone instantly: friendly, formal, concise or persuasive", "Draft replies that match the thread's context in one click", "Summarise long email threads and catch up instantly", "Use Coaching to improve clarity and cut jargon", "Create meetings directly from any email"],
+    "includes": ["1.5 hours of video", "2 articles", "Certificate of completion"],
+    "content": "4 sections • 14 lectures • 1h 18m",
+    "who": ["Busy professionals who spend hours a day in Outlook", "Executives and managers who need to reply faster and sound polished"]
+  },
+  "6349235": {
+    "learn": ["Core cloud concepts and the benefits of AWS", "AWS global infrastructure: regions, availability zones and edge locations", "Core services: EC2, Lambda, S3, EBS, RDS, DynamoDB, VPC and CloudFront", "Cloud economics: pricing models, cost management and the pricing calculator", "Security: the shared responsibility model, IAM and best practices", "Support plans and documentation"],
+    "includes": ["14.5 hours of video", "1 article", "Certificate of completion"],
+    "content": "15 sections • 168 lectures • 14h 26m",
+    "who": ["Cloud beginners who want a solid AWS foundation", "Anyone preparing for the AWS Certified Cloud Practitioner exam"]
+  },
+  "6513567": {
+    "learn": ["Generate transformation pipelines with Dataflow Gen2 in Microsoft Fabric", "Write Excel formulas, generate synthetic data, sort and filter with Copilot", "Generate SQL for databases, Lakehouses and Warehouses in Fabric", "Build pivot tables and run Python analysis with Copilot", "Train ML models with Copilot in Fabric notebooks", "Choose the right Copilot version for the job"],
+    "includes": ["4.5 hours of video", "3 articles", "1 downloadable resource", "Certificate of completion"],
+    "content": "5 sections • 36 lectures • 4h 17m",
+    "who": ["Data analysts and BI professionals using Excel, Fabric and Copilot Chat", "Business users who work with data but don't code"]
+  },
+  "6298747": {
+    "learn": ["What APIs are and why modern technology depends on them", "How requests and responses work", "Endpoints, methods (GET, POST, PUT, DELETE) and resources", "API authentication with API keys", "Make real API calls in Postman, even without coding experience", "Call real-world APIs and read their JSON responses"],
+    "includes": ["2.5 hours of video", "1 article", "Certificate of completion"],
+    "content": "6 sections • 27 lectures • 2h 45m",
+    "who": ["Anyone new to APIs who wants a hands-on start", "Professionals on tech projects who need to talk APIs with engineers"]
+  },
+  "6160423": {
+    "learn": ["Core AI fundamentals: machine learning, natural language processing and computer vision", "Targeted exam questions", "Detailed explanations and insights", "Confidence for exam day"],
+    "includes": ["6 practice tests"],
+    "who": ["Aspiring AI professionals", "IT and business professionals"]
+  },
+  "7027391": {
+    "learn": ["Assess your readiness for the PL-300 Power BI Data Analyst exam", "Practise realistic single-select, multi-select and case-study questions", "Find weak areas across Power Query, modelling, DAX, visuals and Power BI Service", "Get better at reading long Microsoft-style exam scenarios", "Strengthen decisions on RLS, gateways, apps, workspaces and permissions"],
+    "includes": ["6 practice tests"],
+    "who": ["Learners preparing for the PL-300 exam who want realistic, scenario-based practice", "Analysts who want detailed explanations, not just answers"]
+  },
+  "7329833": {
+    "learn": ["Assess your readiness for the Claude Certified Associate: Foundations (CCAO-F) exam", "Apply structured prompting and task decomposition in realistic Claude scenarios", "Evaluate Claude outputs for accuracy, completeness, bias, hallucinations and source quality", "Select the right Claude products, features, models and workflows for each requirement", "Configure Projects, instructions, knowledge sources and connectors", "Apply privacy, governance, risk and responsible AI principles at work"],
+    "includes": ["6 practice tests", "Study guide PDF"],
+    "who": ["Anyone preparing for the Claude Certified Associate: Foundations (CCAO-F) exam", "Anyone who wants one of the most in-demand AI certifications right now"]
+  },
+  "7321703": {
+    "learn": ["Evaluate agentic architecture patterns: loops, workflows, subagents, escalation and stop conditions", "Design reliable tool and MCP integrations with schemas, permissions and structured error handling", "Configure Claude Code workflows: CLAUDE.md, hooks, skills, slash commands, plan mode and CI", "Apply prompt patterns: few-shot examples, rubrics, chaining, validation and structured outputs", "Diagnose context-management failures: compaction, long context, provenance and handoffs", "Tell plausible but weak answers from the strongest production-ready architecture"],
+    "includes": ["6 practice tests"],
+    "who": ["Candidates preparing for the Claude Certified Architect: Foundations (CCAR-F) exam", "Anyone who wants to pass CCAR-F on the first attempt"]
+  },
+  "7337589": {
+    "learn": ["Assess your readiness for AIB-C01 with realistic business scenarios", "Evaluate AI opportunities on alignment, feasibility, value, ROI, cost, risk and success criteria", "Apply responsible AI across governance, privacy, security, fairness and human oversight", "Assess organisational AI readiness and plan workforce and change management", "Distinguish AI, machine learning, generative AI and agentic AI capabilities and limits", "Evaluate AWS AI services from a business strategy view, no coding needed"],
+    "includes": ["5 practice tests"],
+    "who": ["Professionals preparing for the AWS Certified AI Business Strategist (AIB-C01) exam", "Business leaders responsible for AI strategy, investment or transformation"]
+  },
+  "7340535": {
+    "learn": ["Assess your readiness across the current Databricks Data Engineer Associate exam domains", "Apply ingestion and loading knowledge to scenarios with files, streams and Delta tables", "Choose between Spark SQL and PySpark for transformations, joins, UDFs and data quality", "Recognise incremental patterns: Auto Loader, Structured Streaming and the medallion architecture", "Evaluate Lakeflow Jobs, CI/CD, monitoring, optimisation, governance and security choices"],
+    "includes": ["6 practice tests"],
+    "who": ["Learners preparing for the Databricks Certified Data Engineer Associate exam", "Data and analytics engineers who want a structured readiness check"]
+  },
+  "7357299": {
+    "learn": ["Four 65-question practice exams covering all five AIF-C01 domains", "Apply AI, ML, generative AI and foundation model concepts to business scenarios on AWS", "Distinguish Amazon Bedrock, SageMaker AI and other AWS AI services by use case", "Learn why each answer is right or wrong, with AWS references", "Find gaps in responsible AI, security, compliance and governance", "Weigh RAG, customisation, prompting, cost, latency and risk"],
+    "includes": ["4 practice tests"],
+    "who": ["Candidates preparing for AWS Certified AI Practitioner (AIF-C01)", "Cloud, data, product and business professionals applying AI on AWS"]
+  },
+  "7358673": {
+    "learn": ["Assess your readiness for GitHub Copilot (GH-300) with full-length practice tests", "Apply responsible AI principles to Copilot, including its limits, risks and bias", "Choose the right Copilot feature across IDEs, GitHub.com and the CLI, including Chat, Agent Mode and code review", "Write prompts and craft context for more accurate suggestions", "Explain how Copilot handles your data: data flow, privacy safeguards and content exclusions", "Manage Copilot plans and organisation-level policies"],
+    "includes": ["6 practice tests"],
+    "who": ["Developers preparing for the GitHub Copilot (GH-300) exam", "DevOps engineers, team leads and admins who manage Copilot"]
+  }
+}

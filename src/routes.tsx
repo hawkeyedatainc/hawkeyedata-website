@@ -10,8 +10,9 @@ import GuideHub from "@/pages/GuideHub";
 import FreeDeck from "@/pages/FreeDeck";
 import DeckThanks from "@/pages/DeckThanks";
 import Privacy from "@/pages/Privacy";
+import CoursePage from "@/pages/CoursePage";
 import { DECKS, HUBS, hubBySlug, hubCourses } from "@/lib/guides";
-import { courseHref } from "@/lib/catalog";
+import { cleanTitle, courseHref, coursePath, courseSlug, courses, detailsOf, reviewsOf } from "@/lib/catalog";
 
 export type Route = {
   path: string;
@@ -70,6 +71,42 @@ const hubRoutes: Route[] = HUBS.map((hub) => ({
   ],
 }));
 
+const courseRoutes: Route[] = courses.map((c) => {
+  const info = detailsOf(c);
+  return {
+    path: coursePath(c),
+    element: <CoursePage slug={courseSlug(c)} />,
+    title: `${cleanTitle(c)} | HawkEye Data`,
+    description: c.headline.length > 158 ? `${c.headline.slice(0, 155).replace(/\s+\S*$/, "")}…` : c.headline,
+    jsonLd: [
+      crumbs(["Courses", "/courses"], [cleanTitle(c), coursePath(c)]),
+      {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: cleanTitle(c),
+        description: c.headline,
+        url: page(coursePath(c)),
+        image: c.thumbnail ? SITE_URL + c.thumbnail : undefined,
+        inLanguage: c.language === "Hindi" ? "hi" : "en",
+        provider: ORG,
+        instructor: { "@type": "Person", name: "Amandeep Sawhney" },
+        ...(info && { teaches: info.learn }),
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: c.duration || undefined },
+        offers: { "@type": "Offer", url: courseHref(c), category: "Paid" },
+        ...(c.reviews > 0 && { aggregateRating: { "@type": "AggregateRating", ratingValue: c.rating, reviewCount: c.reviews } }),
+        ...(reviewsOf(c).length > 0 && {
+          review: reviewsOf(c).map((r) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: r.name },
+            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+            reviewBody: r.text,
+          })),
+        }),
+      },
+    ],
+  };
+});
+
 const deckRoutes: Route[] = DECKS.flatMap((deck) => {
   const hub = hubBySlug(deck.hub)!;
   return [
@@ -121,6 +158,7 @@ export const routes: Route[] = [
     description:
       "Every HawkEye Data course on Udemy, grouped by goal: AI at work, AWS and Azure certifications, Oracle Cloud, Power BI and Tableau, SQL and more.",
   },
+  ...courseRoutes,
   {
     path: "/guides",
     element: <Guides />,

@@ -476,3 +476,24 @@ html.js .is-in .grow-bar {
     transition: none;
   }
 }
+
+/* Course page: the enrol bar rises in once the page's own button has scrolled away.
+   Hidden with visibility, so its button leaves the tab order too. */
+.sticky-enroll {
+  transform: translateY(130%);
+  visibility: hidden;
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.6s;
+}
+.sticky-enroll.is-shown {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticky-enroll,
+  .sticky-enroll.is-shown {
+    transition: none;
+  }
+}
