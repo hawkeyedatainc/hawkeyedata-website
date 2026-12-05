@@ -1,5 +1,5 @@
 import { ArrowUpRight, Star } from "lucide-react";
-import { type Course, compact, examCodes, trackOf } from "@/lib/catalog";
+import { type Course, compact, courseHref, examCodes, trackOf } from "@/lib/catalog";
 import { HotBadge } from "./HotBadge";
 import { releasePointer, trackPointer } from "@/lib/pointer";
 
@@ -10,7 +10,8 @@ export function CourseCard({ course, tone = "paper" }: { course: Course; tone?: 
 
   return (
     <a
-      href={course.url}
+      href={courseHref(course)}
+      data-course={course.id}
       target="_blank"
       rel="noopener noreferrer"
       onPointerMove={trackPointer}

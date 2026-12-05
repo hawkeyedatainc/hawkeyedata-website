@@ -1,0 +1,15 @@
+{
+  "newsletter": {
+    "provider": "kit",
+    "emailField": "email_address",
+    "forms": {
+      "newsletter": "",
+      "ccao-f-study-deck": "",
+      "aib-c01-study-deck": ""
+    }
+  },
+  "analytics": {
+    "umamiWebsiteId": "",
+    "cloudflareToken": ""
+  }
+}
