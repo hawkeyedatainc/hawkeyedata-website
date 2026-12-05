@@ -5,6 +5,7 @@ import { Hawk } from "./Hawk";
 
 const NAV = [
   { to: "/courses", label: "Courses" },
+  { to: "/guides", label: "Free guides" },
   { to: "/training", label: "Training & consulting" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -59,7 +60,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {NAV.map((item) => (
             <NavLink
               key={item.to}

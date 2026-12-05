@@ -1,5 +1,6 @@
-import { ArrowUpRight, Star } from "lucide-react";
-import { type Course, compact, examCodes, trackOf } from "@/lib/catalog";
+import { Link } from "react-router-dom";
+import { ArrowRight, Star } from "lucide-react";
+import { type Course, cleanTitle, compact, coursePath, examCodes, trackOf } from "@/lib/catalog";
 import { HotBadge } from "./HotBadge";
 import { releasePointer, trackPointer } from "@/lib/pointer";
 
@@ -9,10 +10,9 @@ export function CourseCard({ course, tone = "paper" }: { course: Course; tone?: 
   const badge = trackOf(course).badge;
 
   return (
-    <a
-      href={course.url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      to={`${coursePath(course)}/`}
+      data-course={course.id}
       onPointerMove={trackPointer}
       onPointerLeave={releasePointer}
       className={`tilt group relative flex h-full flex-col rounded-[22px] p-2.5 ${
@@ -49,7 +49,7 @@ export function CourseCard({ course, tone = "paper" }: { course: Course; tone?: 
         <h3
           className={`font-sans text-[1.02rem] font-semibold leading-snug tracking-[-0.01em] ${night ? "text-paper" : "text-ink"}`}
         >
-          {course.title}
+          {cleanTitle(course)}
         </h3>
         {codes.length > 0 && (
           <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -76,13 +76,12 @@ export function CourseCard({ course, tone = "paper" }: { course: Course; tone?: 
           )}
           {course.students > 0 && <span>{compact(course.students)} {course.students === 1 ? "learner" : "learners"}</span>}
           {course.duration && <span className="hidden sm:inline">{course.duration}</span>}
-          <ArrowUpRight
-            className="ml-auto h-4 w-4 opacity-0 transition-[opacity,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+          <ArrowRight
+            className="ml-auto h-4 w-4 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
             aria-hidden
           />
         </div>
       </div>
-      <span className="sr-only">(opens on Udemy)</span>
-    </a>
+    </Link>
   );
 }

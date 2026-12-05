@@ -459,3 +459,41 @@ html.js .is-in .mark-sweep {
     display: none;
   }
 }
+
+/* Exam-weight bars grow from the left when their list scrolls in. */
+html.js .grow-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+html.js .is-in .grow-bar {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .grow-bar {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Course page: the enrol bar rises in once the page's own button has scrolled away.
+   Hidden with visibility, so its button leaves the tab order too. */
+.sticky-enroll {
+  transform: translateY(130%);
+  visibility: hidden;
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.6s;
+}
+.sticky-enroll.is-shown {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticky-enroll,
+  .sticky-enroll.is-shown {
+    transition: none;
+  }
+}

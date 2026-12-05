@@ -27,7 +27,7 @@ One practitioner-instructor (a data scientist and CEO who has cleared many certi
 
 ## Evidence on Hand
 - Udemy profile stats: about 176k learners and 24k reviews. Per-course students, ratings and review counts are in src/data/courses.json (collected 2026-10-13).
-- Real student reviews: none collected yet. The old site's testimonials were invented and must not be reused. Use only reviews Aman supplies or that come from Udemy.
+- Real student reviews: 28 English reviews read from the courses' public Udemy pages on 2026-12-05 (src/data/reviews.json), plus per-course details in src/data/course-details.json. The old site's testimonials were invented and must not be reused. Use only reviews Aman supplies or that come from Udemy.
 - Absent: named corporate clients, case studies and consulting outcomes. Do not invent them.
 
 ## Product Principles

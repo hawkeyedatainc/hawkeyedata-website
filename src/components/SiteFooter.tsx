@@ -2,8 +2,22 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Hawk } from "./Hawk";
 import { CopyEmail } from "./CopyEmail";
-import { PROFILE } from "@/lib/catalog";
+import { PROFILE, fmt, tracks } from "@/lib/catalog";
+import { HUBS } from "@/lib/guides";
 import { Rise } from "./Rise";
+
+const columns: { title: string; links: [string, string][] }[] = [
+  { title: "Courses", links: [["All courses", "/courses"], ...tracks.map((t) => [t.name, `/courses/?track=${t.slug}`] as [string, string])] },
+  { title: "Free guides", links: [["All guides", "/guides"], ...HUBS.map((h) => [h.short, `/guides/${h.slug}`] as [string, string])] },
+  {
+    title: "Company",
+    links: [
+      ["Training & consulting", "/training"],
+      ["About", "/about"],
+      ["Contact", "/contact"],
+    ],
+  },
+];
 
 export function SiteFooter() {
   // The contact page already leads with the email.
@@ -21,36 +35,46 @@ export function SiteFooter() {
           </>
         )}
 
-        <div className={`${showCta ? "mt-24" : ""} grid gap-10 border-t border-lilac/10 py-10 text-sm sm:grid-cols-3`}>
-          <div className="flex items-center gap-3 text-gold">
-            <Hawk className="h-8 w-auto" />
-            <span className="font-display font-semibold text-paper">HawkEye Data Solutions</span>
+        <div className={`${showCta ? "mt-24" : ""} grid gap-12 border-t border-lilac/10 py-14 text-sm sm:grid-cols-2 lg:grid-cols-12`}>
+          <div className="lg:col-span-4">
+            <div className="flex items-center gap-3 text-gold">
+              <Hawk className="h-8 w-auto" />
+              <span className="font-display font-semibold text-paper">HawkEye Data Solutions</span>
+            </div>
+            <p className="mt-5 max-w-[34ch] leading-relaxed">
+              Data, cloud and AI courses by Amandeep Sawhney, taken by {fmt(PROFILE.learners)} learners on Udemy.
+            </p>
+            <a
+              className="group mt-5 inline-flex items-center gap-1.5 font-semibold text-paper"
+              href={PROFILE.udemyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Amandeep on Udemy
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
           </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
-            <Link className="link-sweep hover:text-paper" to="/courses">
-              Courses
-            </Link>
-            <Link className="link-sweep hover:text-paper" to="/training">
-              Training & consulting
-            </Link>
-            <Link className="link-sweep hover:text-paper" to="/about">
-              About
-            </Link>
-            <Link className="link-sweep hover:text-paper" to="/contact">
-              Contact
-            </Link>
-          </nav>
-          <a
-            className="group inline-flex items-center gap-1.5 hover:text-paper sm:justify-self-end"
-            href={PROFILE.udemyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Amandeep on Udemy
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+          {columns.map((col, i) => (
+            <nav key={col.title} aria-label={col.title} className={`lg:col-span-2 ${i === 0 ? "lg:col-start-7" : ""}`}>
+              <h2 className="font-display text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-paper">{col.title}</h2>
+              <ul className="mt-5 space-y-3">
+                {col.links.map(([label, to]) => (
+                  <li key={to}>
+                    <Link className="link-sweep hover:text-paper" to={to}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <p className="pb-10 text-xs text-lilac/60">© {new Date().getFullYear()} HawkEye Data Solutions.</p>
+        <p className="border-t border-lilac/10 py-8 text-xs text-lilac/70">
+          © {new Date().getFullYear()} HawkEye Data Solutions.{" "}
+          <Link to="/privacy" className="ml-3 hover:text-paper">
+            Privacy
+          </Link>
+        </p>
       </div>
     </footer>
   );

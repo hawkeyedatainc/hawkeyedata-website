@@ -1,5 +1,6 @@
 import courseData from "@/data/courses.json";
 import reviewData from "@/data/reviews.json";
+import detailData from "@/data/course-details.json";
 
 export type Course = {
   id: number;
@@ -15,9 +16,18 @@ export type Course = {
   practiceTests?: boolean;
   /** Exam code when the title doesn't name it, e.g. CCAO-F. */
   exam?: string;
+  /**
+   * Udemy instructor referral code (Udemy: course > Promotions > Refer students). Sales through it pay the
+   * instructor a much larger share than organic Udemy sales.
+   */
+  referralCode?: string;
 };
 
-export type Review = { course: number; name: string; text: string };
+/** A real Udemy review, as the reviewer wrote it (long ones shortened). `passed` marks reviewers who say they passed the exam. */
+export type Review = { course: number; name: string; rating: number; text: string; passed?: boolean };
+
+/** What a course page shows beyond the card: read from the course's public Udemy page (see course-details.json). */
+export type CourseDetails = { learn: string[]; includes: string[]; who: string[]; content?: string };
 
 export type Track = {
   slug: string;
@@ -148,18 +158,53 @@ export const totals = {
   reviews: courses.reduce((n, c) => n + c.reviews, 0),
 };
 
-// Profile-level figures as Udemy shows them (2026-11). The per-course sums above can lag behind.
+// Profile-level figures as Udemy's instructor panel shows them (read 2026-12-05). The per-course sums above can lag behind.
 export const PROFILE = {
   name: "Amandeep Sawhney",
   udemyUrl: "https://www.udemy.com/user/amandeep-singh-sawhney/",
-  learners: 183_112,
-  reviews: 25_750,
+  learners: 188_721,
+  reviews: 26_425,
+  /** Instructor rating on Udemy. */
+  rating: 4.5,
   /** Courses published on Udemy. The catalogue below lists the ones added to this site so far. */
-  courses: 28,
+  courses: 30,
 };
+
+const STOP = new Set(["in", "for", "the", "and", "a", "of", "to"]);
+
+/** Readable, stable address for a course page, e.g. /courses/pl-300-microsoft-power-bi-data-analyst-practice-tests/. */
+export function courseSlug(course: Course): string {
+  const words = course.title
+    .toLowerCase()
+    .replace(/\[[^\]]*\]/g, "")
+    .replace(/\b20\d\d\b/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .split("-")
+    .filter(Boolean)
+    .slice(0, 9);
+  while (words.length > 1 && STOP.has(words[words.length - 1])) words.pop();
+  return words.join("-");
+}
+
+export const coursePath = (course: Course) => `/courses/${courseSlug(course)}`;
+
+const details = detailData as unknown as Record<string, CourseDetails>;
+export const detailsOf = (course: Course): CourseDetails | undefined => details[String(course.id)];
+export const reviewsOf = (course: Course) => reviews.filter((r) => r.course === course.id);
+
+/** The link a course card opens: the Udemy page, with the instructor referral code when there is one. */
+export function courseHref(course: Course): string {
+  if (!course.referralCode) return course.url;
+  const url = new URL(course.url);
+  url.searchParams.set("referralCode", course.referralCode);
+  return url.toString();
+}
 
 export const EMAIL = "learn@hawkeyedata.ca";
 
 export const fmt = (n: number) => new Intl.NumberFormat("en-US").format(n);
 export const compact = (n: number) =>
   new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 }).format(n);
+
+/** A course title without Udemy's bracketed tags, e.g. "[NEW] ". */
+export const cleanTitle = (course: Course) => course.title.replace(/^(\[[^\]]*\]\s*)+/, "");

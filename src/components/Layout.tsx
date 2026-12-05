@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { routes } from "@/routes";
+import { track } from "@/lib/integrations";
 
 let lenis: Lenis | null = null;
 
@@ -52,6 +53,16 @@ export function Layout() {
       document.removeEventListener("pointermove", onMove);
       release();
     };
+  }, []);
+
+  // Which pages send people to Udemy: one event per course click, tagged with the page it came from.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href*="udemy.com"]');
+      if (a) track("Udemy click", { course: a.dataset.course ?? a.pathname, page: location.pathname });
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
   }, []);
 
   // New page: title, scroll position, and scroll reveals.
